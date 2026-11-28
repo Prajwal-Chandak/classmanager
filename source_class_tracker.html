@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>III Sem D Sec – Class Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5fb;--card:#fff;--tx:#1b2140;--mut:#6b7394;--bd:#e3e7f3;--pri:#4f46e5;--ok:#16a34a;--no:#dc2626;--wn:#d97706;--sh:0 2px 10px rgba(30,40,100,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1224;--card:#171c36;--tx:#eef0fb;--mut:#9aa2c8;--bd:#272e52;--sh:none}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:150px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 16px 50px}
+.hero h1{margin:0;font-size:18px}.hero p{margin:3px 0 0;opacity:.85;font-size:12.5px}
+.wrap{max-width:760px;margin:-36px auto 0;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:10px;margin-bottom:10px}
+.tabs,.row{display:flex;gap:6px;align-items:center}.tabs{overflow-x:auto}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:7px 13px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}.chip.add{border-style:dashed;color:var(--pri)}
+.th{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.th small{color:var(--mut)}
+button.sm{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:7px 10px;font-size:12.5px;cursor:pointer}
+.stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.st{flex:1;min-width:84px;text-align:center;border-radius:12px;padding:7px;border:1px solid var(--bd);border-top:4px solid var(--c,var(--pri))}
+.st small{color:var(--mut);font-size:11.5px;display:block}.st b{font-size:21px}
+input,select,textarea{padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}.bar .row{margin-top:8px}.bar input[type=search]{flex:1}.bar select{flex:1}
+.list{display:flex;flex-direction:column;gap:7px}
+.s{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:12px;padding:8px 9px;box-shadow:var(--sh)}
+.s input[type=checkbox]{width:26px;height:26px;accent-color:var(--ok);flex:none}
+.s select{width:118px;flex:none;padding:7px;font-size:13px;border-left:4px solid var(--c)}
+.sl{color:var(--mut);font-size:12px;width:20px;text-align:right;flex:none}
+.n{flex:1;min-width:0;cursor:pointer}.n b{display:block;font-size:14px}.n span{font-size:12px;color:var(--mut)}
+.n em{display:block;font-style:normal;font-size:12.5px;color:var(--pri)}
+.ib{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;width:34px;height:34px;cursor:pointer;flex:none}.ib.has{background:var(--pri);border-color:var(--pri)}
+.empty{text-align:center;color:var(--mut);padding:26px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:9}
+.dock .row{max-width:760px;margin:0 auto}.dock .o{font-size:12.5px;margin-bottom:7px;color:var(--mut)}.dock .o select{padding:6px;font-size:12.5px}
+.dock button{flex:1;padding:12px 4px;border:0;border-radius:12px;font-weight:600;font-size:14px;color:#fff;cursor:pointer}
+dialog{border:0;border-radius:16px;padding:16px;width:min(92vw,430px);background:var(--card);color:var(--tx)}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}dialog input,dialog select,dialog textarea{width:100%}
+.db{display:flex;gap:8px;margin-top:14px}.db button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}.db .ok{background:var(--pri);color:#fff;border-color:var(--pri)}.db .del{color:var(--no)}
+.pc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}
+.tb{width:100%;border-collapse:collapse;font-size:11px}.tb th,.tb td{padding:3px 4px;text-align:left;border-top:1px solid var(--bd)}.tb th{color:var(--mut)}.tb tr.f td{background:rgba(220,38,38,.12)}
+.two{display:flex;gap:6px;align-items:flex-start}.two .tb{flex:1;min-width:0;font-size:8px}
+#pa{display:none}
+@media print{body>*:not(#pa){display:none!important}#pa{display:block;color:#000;background:#fff}#pa table{width:100%;border-collapse:collapse;font-size:11px}#pa th,#pa td{border:1px solid #444;padding:4px 6px;text-align:left}#pa th{background:#e5e7f5}#pa tr.f td{background:none}#pa .two{gap:5px}#pa .two table{font-size:8.5px}#pa .two th,#pa .two td{padding:2px 3px}:root{padding:0}}
+</style>
+</head>
+<body>
+<div class="hero"><h1>III Sem 'D' Sec – Class Tracker</h1><p>New Horizon College of Engineering · CSE · Block NSCB · Room A101</p></div>
+<div class="wrap">
+ <div class="card"><div class="tabs" id="tabs"></div>
+  <div class="th"><div><b id="tn"></b> <small id="tm"></small></div><div class="row"><button class="sm" id="hi">🕘 History</button><button class="sm" id="et">✎ Edit task</button></div></div>
+  <div class="stats" id="stats"></div></div>
+ <div class="card bar"><input type="search" id="q" placeholder="🔍 Search name, USN or comment…" style="width:100%">
+  <div class="row"><select id="so"><option value="o">Sort: Original</option><option value="u">Sort: USN</option><option value="n">Sort: Name</option></select><select id="fs"></select></div>
+  <div class="row"><button class="sm" id="as" style="flex:1">＋ Add student</button><button class="sm" id="rs" style="flex:1">↺ Reset task</button><button class="sm" id="tg" style="flex:1">🌓</button></div></div>
+ <div class="list" id="list"></div>
+</div>
+<div class="dock"><div class="row o" style="flex-wrap:wrap"><select id="sc"><option value="c">This task</option><option value="a">All tasks (one table)</option></select><label style="display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" id="pe" style="width:auto;padding:0"> Pending only</label><label style="display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" id="fp" checked style="width:auto;padding:0"> 1 page (2 halves)</label></div>
+ <div class="row"><button style="background:#4f46e5" id="bP">🖨 Print</button><button style="background:#0f9d58" id="bD">⬇ PDF</button><button style="background:#25a244" id="bS">📤 Share PDF</button></div></div>
+
+<dialog id="dT"><b id="dTt"></b><label>Task name</label><input id="tNm" placeholder="e.g. Lab record submission"><label>Date</label><input type="date" id="tDt">
+ <label>Quick presets</label><div class="pc" id="pre"></div>
+ <label>Input type</label><select id="tTy"><option value="check">Checkbox (2 states)</option><option value="select">Dropdown (many options)</option></select>
+ <label id="oL">Options (comma separated)</label><input id="tOp"><label>Everyone starts as</label><select id="tDf"></select>
+ <div class="db"><button id="tC">Cancel</button><button class="del" id="tX">Delete</button><button class="ok" id="tS">Save</button></div></dialog>
+<dialog id="dS"><b id="dSt"></b><label>Name</label><input id="sNm"><label>USN</label><input id="sUs">
+ <div class="db"><button id="sC">Cancel</button><button class="del" id="sX">Delete</button><button class="ok" id="sS">Save</button></div></dialog>
+<dialog id="dC"><b id="cN"></b><div class="pc" id="qc"></div><textarea id="cT" rows="3" placeholder="Comment / exception…" style="margin-top:8px"></textarea>
+ <div class="db"><button id="cC">Cancel</button><button class="del" id="cX">Clear</button><button class="ok" id="cS">Save</button></div></dialog>
+<dialog id="dH" style="width:min(94vw,560px)"><div class="th" style="margin:0"><b id="hT"></b><button class="sm" id="hB">← Back</button></div><div id="hC" style="max-height:62vh;overflow:auto;margin-top:8px"></div><div class="db"><button id="hCl">Close</button></div></dialog>
+
+<div id="pa"></div><div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const RAW=`NANDANA D SHENOY|1NH25CS478
+NARENDER SUTHAR S J|1NH25CS673
+NAVAN KUMAR SHETTY|1NH25CS600
+NAVEENRAJ M|1NH25CS075
+NEHAL B|1NH25CS016
+NEHARIKA R|1NH25CS057
+NIDHI D|1NH25CS435
+NIHAL RAJ N|1NH25CS447
+NIKHIL C KOTE|1NH25CS145
+NIKHIL MAHADEVAPPA HADAPAD|1NH25CS111
+NIKHIL SAI B|1NH25CS161
+NIKHILA GOLLA|1NH25CS503
+NIKHILKUMAR SHANKAR KOHALLI|1NH25CS498
+NISHKA GARG|1NH25CS212
+NITISH B|1NH25CS045
+NIVASINCY M|1NH25CS205
+NUTHETI CHAKRADHAR|1NH25CS140
+P ANANTH SAI|1NH25CS176
+P DEEPAK VARMA|1NH25CS040
+P G THARAKNATH|1NH25CS552
+P SREEKRISHNA|1NH25CS037
+PALLE MAMATHA|1NH25CS066
+PANDILLA S JESWANTH|1NH25CS030
+PAVANA E S|1NH25CS664
+PAVITRA|1NH25CS491
+PEGU DHARANI|1NH25CS050
+POORNACHANDRA KUMAR|1NH25CS065
+POORVI KRISHNA GOUDA|1NH25CS585
+POORVIK REDDY V|1NH25CS105
+PRAGATHI H V|1NH25CS452
+PRAJWAL CHANDAK|1NH25CS532
+PRAJWAL V|1NH25CS603
+PRANAV|1NH25CS715
+PRARTHANA KRISHNAMURTHY|1NH25CS543
+PRATHAP N|1NH25CS487
+PRATHIK G H|1NH25CS542
+PRATIBHA PRAKASH UDASMATH|1NH25CS671
+PRAVEEN VITTAL BAYAPPAGOL|1NH25CS488
+PREMA SHIGLI|1NH25CS608
+PRISHA L|1NH25CS534
+PRITHVI REDDY|1NH25CS012
+PRIYA K S|1NH25CS547
+PRIYANKA R|1NH25CS541
+PRIYANKA SREE N|1NH25CS707
+PRUTHVI UDAY BURJI|1NH25CS462
+R KARTHIK|1NH25CS186
+R P SRIRAM|1NH25CS077
+RAGARANJAN K K|1NH25CS174
+RAHUL KARANJI|1NH25CS621
+RAJATH M POOJARY|1NH25CS454
+RANJAN KUMAR SAHU|1NH25CS052
+REDDEM GEETHIKA|1NH25CS117
+RENUKA G V|1NH25CS556
+RESHMA|1NH25CS595
+RITIKA TIWARI|1NH25CS079
+ROHITH N|1NH25CS637
+ROHITH N SHETTY|1NH25CS645
+RUDRA VINAYAK|1NH25CS094
+S S THAVANESH|1NH25CS234
+SAADHVIKA S V|1NH25CS710
+SAAHIL VINOD KARMA|1NH25CS455
+SAANVI SINGH|1NH25CS005`;
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const today=()=>new Date().toISOString().slice(0,10),fd=d=>d.split('-').reverse().join('-');
+let D;try{D=JSON.parse(localStorage.getItem('tt2'))}catch(e){}
+if(!D||!D.students)D={students:RAW.split('\n').map((l,i)=>{const[n,u]=l.split('|');return{id:i+1,n,u:u+'-T'}}),tasks:[{id:1,name:'Attendance',date:today(),type:'check',opts:['Present','Absent'],def:0}],vals:{},cm:{},cur:1,sort:'o',nid:100};
+const save=()=>{try{localStorage.setItem('tt2',JSON.stringify(D))}catch(e){}};
+let fl='*',edT=null,edS=null,edC=null;
+const cur=()=>D.tasks.find(t=>t.id==D.cur)||D.tasks[0];
+const V=(t,s)=>(D.vals[t.id]||{})[s.id]??t.opts[t.def],C=(t,s)=>(D.cm[t.id]||{})[s.id]||'';
+const col=(t,i)=>'var(--'+((t.type=='check'?['ok','no']:['ok','wn','no','pri','mut'])[i%5]||'mut')+')';
+const sorted=()=>{const a=[...D.students];if(D.sort=='u')a.sort((x,y)=>x.u.localeCompare(y.u,'en',{numeric:true}));if(D.sort=='n')a.sort((x,y)=>x.n.localeCompare(y.n));return a};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+function draw(){const t=cur();D.cur=t.id;
+ $('tabs').innerHTML=D.tasks.map(x=>`<button class="chip ${x.id==t.id?'on':''}" data-t="${x.id}">${esc(x.name)}</button>`).join('')+'<button class="chip add" data-t="new">＋ New task</button>';
+ $('tn').textContent=t.name;$('tm').textContent=fd(t.date)+' · '+(t.type=='check'?'Checkbox':'Dropdown');
+ const cnt={};t.opts.forEach(o=>cnt[o]=0);D.students.forEach(s=>cnt[V(t,s)]++);
+ $('stats').innerHTML=`<div class="st"><small>Total</small><b>${D.students.length}</b></div>`+t.opts.map((o,i)=>`<div class="st" style="--c:${col(t,i)}"><small>${esc(o)}</small><b>${cnt[o]}</b></div>`).join('');
+ $('so').value=D.sort;$('fs').innerHTML='<option value="*">Show: Everyone</option><option value="!">Show: With comments</option>'+t.opts.map(o=>`<option ${fl==o?'selected':''} value="${esc(o)}">Show: ${esc(o)}</option>`).join('');$('fs').value=fl;
+ const q=$('q').value.trim().toLowerCase();let n=0;
+ const v=sorted().filter(s=>{const x=V(t,s),c=C(t,s);if(q&&!(s.n+' '+s.u+' '+c).toLowerCase().includes(q))return false;return fl=='*'||(fl=='!'?!!c:x==fl)});
+ $('list').innerHTML=v.length?v.map(s=>{const x=V(t,s),c=C(t,s),i=t.opts.indexOf(x);
+  const ctl=t.type=='check'?`<input type="checkbox" data-k="${s.id}" ${i==0?'checked':''}>`:`<select data-k="${s.id}">${t.opts.map(o=>`<option ${o==x?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  return`<div class="s" style="--c:${col(t,i)}"><span class="sl">${++n}</span>${ctl}<div class="n" data-c="${s.id}"><b>${esc(s.n)}</b><span>${esc(s.u)}${t.type=='check'?' · '+esc(x):''}</span>${c?`<em>💬 ${esc(c)}</em>`:''}</div><button class="ib ${c?'has':''}" data-c="${s.id}">💬</button><button class="ib" data-e="${s.id}">✎</button></div>`}).join(''):'<div class="empty">No students found</div>';
+ save()}
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const t=cur();(D.vals[t.id]=D.vals[t.id]||{})[k]=e.target.type=='checkbox'?t.opts[e.target.checked?0:1]:e.target.value;draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-c],[data-e]');if(!b)return;if(b.dataset.e)openS(+b.dataset.e);else openC(+b.dataset.c)});
+$('tabs').onclick=e=>{const k=e.target.dataset.t;if(!k)return;if(k=='new')openT(null);else{D.cur=+k;fl='*';draw()}};
+$('q').oninput=draw;$('so').onchange=()=>{D.sort=$('so').value;draw()};$('fs').onchange=()=>{fl=$('fs').value;draw()};
+$('rs').onclick=()=>{if(confirm('Reset all statuses & comments of this task?')){const t=cur();D.vals[t.id]={};D.cm[t.id]={};draw()}};
+$('tg').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme=='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches))?'light':'dark'};
+// comments
+const QC=['On duty','Sick leave','Late','Permission','Medical','Will submit later'];
+function openC(id){edC=id;const s=D.students.find(x=>x.id==id);$('cN').textContent=s.n;$('cT').value=C(cur(),s);$('qc').innerHTML=QC.map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('');$('dC').showModal()}
+$('qc').onclick=e=>{if(e.target.dataset.q)$('cT').value=e.target.dataset.q};
+$('cC').onclick=()=>$('dC').close();
+const setC=v=>{const t=cur();D.cm[t.id]=D.cm[t.id]||{};if(v)D.cm[t.id][edC]=v;else delete D.cm[t.id][edC];$('dC').close();draw()};
+$('cS').onclick=()=>setC($('cT').value.trim());$('cX').onclick=()=>setC('');
+// students
+function openS(id){edS=id;const s=id&&D.students.find(x=>x.id==id);$('dSt').textContent=s?'Edit student':'Add student';$('sNm').value=s?s.n:'';$('sUs').value=s?s.u:'';$('sX').style.display=s?'':'none';$('dS').showModal()}
+$('as').onclick=()=>openS(null);$('sC').onclick=()=>$('dS').close();
+$('sS').onclick=()=>{const n=$('sNm').value.trim().toUpperCase(),u=$('sUs').value.trim().toUpperCase();if(!n||!u){toast('Enter name and USN');return}
+ if(edS){const s=D.students.find(x=>x.id==edS);s.n=n;s.u=u}else D.students.push({id:D.nid++,n,u});$('dS').close();draw()};
+$('sX').onclick=()=>{if(confirm('Remove this student from the class list?')){D.students=D.students.filter(x=>x.id!=edS);$('dS').close();draw()}};
+// tasks
+const PRE=[['Attendance',['Present','Absent'],0,'check'],['Assignment',['Submitted','Not submitted'],1,'check'],['Fees',['Paid','Pending'],1,'check'],['Submission (dropdown)',['Submitted','Late','Not submitted'],2,'select'],['Form / Permission',['Received','Pending'],1,'check']];
+$('pre').innerHTML=PRE.map((p,i)=>`<button class="chip" data-p="${i}">${p[0]}</button>`).join('');
+const pOpts=()=>{let o=$('tOp').value.split(',').map(x=>x.trim()).filter(Boolean);return $('tTy').value=='check'?o.slice(0,2):o};
+function defs(sel){const o=pOpts();$('tDf').innerHTML=o.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');if(sel!=null&&sel<o.length)$('tDf').value=sel}
+$('pre').onclick=e=>{const p=PRE[e.target.dataset.p];if(!p)return;if(!$('tNm').value||PRE.some(x=>x[0]==$('tNm').value))$('tNm').value=p[0].replace(' (dropdown)','');$('tTy').value=p[3];$('tOp').value=p[1].join(', ');defs(p[2])};
+$('tOp').oninput=()=>defs();$('tTy').onchange=()=>{$('oL').textContent=$('tTy').value=='check'?'Two labels: checked, unchecked':'Options (comma separated)';defs()};
+function openT(id){edT=id;const t=id&&D.tasks.find(x=>x.id==id);$('dTt').textContent=t?'Edit task':'Create new task';
+ $('tNm').value=t?t.name:'';$('tDt').value=t?t.date:today();$('tTy').value=t?t.type:'check';$('tOp').value=t?t.opts.join(', '):'Submitted, Not submitted';$('tTy').onchange();defs(t?t.def:1);$('tX').style.display=t?'':'none';$('dT').showModal()}
+$('et').onclick=()=>openT(cur().id);$('tC').onclick=()=>$('dT').close();
+$('tS').onclick=()=>{const name=$('tNm').value.trim(),o=pOpts(),ty=$('tTy').value;if(!name){toast('Enter task name');return}if(o.length<2){toast('Need at least 2 options');return}
+ const d={name,date:$('tDt').value||today(),type:ty,opts:o,def:+$('tDf').value||0};
+ if(edT){const t=D.tasks.find(x=>x.id==edT);Object.assign(t,d);const v=D.vals[t.id]||{};Object.keys(v).forEach(k=>{if(!o.includes(v[k]))delete v[k]})}
+ else{d.id=D.nid++;D.tasks.push(d);D.cur=d.id;fl='*'}$('dT').close();draw()};
+$('tX').onclick=()=>{if(D.tasks.length<2){toast('Keep at least one task');return}if(confirm('Delete this task and its data?')){D.tasks=D.tasks.filter(x=>x.id!=edT);delete D.vals[edT];delete D.cm[edT];D.cur=D.tasks[0].id;$('dT').close();draw()}};
+// export
+function model(){const all=$('sc').value=='a',pend=$('pe').checked,T=all?D.tasks:[cur()];
+ let L=sorted().filter(s=>!pend||T.some(t=>V(t,s)!=t.opts[0]));
+ const head=['Sl','USN','Name'].concat(all?T.map(t=>t.name):[T[0].name+' (status)','Remarks']);
+ const rows=L.map((s,i)=>[i+1,s.u,s.n].concat(all?T.map(t=>V(t,s)+(C(t,s)?' ('+C(t,s)+')':'')):[V(T[0],s),C(T[0],s)]));
+ const flag=L.map(s=>T.some(t=>V(t,s)!=t.opts[0]));
+ const sub=T.map(t=>{const c={};t.opts.forEach(o=>c[o]=0);D.students.forEach(s=>c[V(t,s)]++);return(all?t.name+': ':'')+t.opts.map(o=>o+' '+c[o]).join(' · ')}).join('   |   ');
+ return{title:all?'All tasks':T[0].name,date:all?'':' · '+fd(T[0].date),head,rows,flag,sub:`Total ${D.students.length}  ${all?'':'· '}${sub}`+(pend?'  (pending only)':'')}}
+const HD=['Sl','USN','Name','Status / Remark'],fit=()=>$('sc').value=='c'&&$('fp').checked;
+const tbl=(h,r,f)=>`<table class="tb"><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${r.map((a,i)=>`<tr class="${f[i]?'f':''}">${a.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const comp=m=>{const c=m.rows.map(r=>[r[0],r[1],r[2],r[3]+(r[4]?' – '+r[4]:'')]),h=Math.ceil(c.length/2);return{L:c.slice(0,h),R:c.slice(h),fl:m.flag.slice(0,h),fr:m.flag.slice(h)}};
+function body(m){if(!fit())return tbl(m.head,m.rows,m.flag);const c=comp(m);return`<div class="two">${tbl(HD,c.L,c.fl)}${tbl(HD,c.R,c.fr)}</div>`}
+function doPrint(){const m=model();$('pa').innerHTML=`<style>@page{size:${fit()?'A4 portrait':'auto'};margin:8mm}</style><h2 style="margin:0;font-size:${fit()?15:18}px">New Horizon College of Engineering – CSE</h2><p style="margin:2px 0 6px;font-size:${fit()?11:13}px">III Sem 'D' Sec · Block NSCB · Room A101 · <b>${esc(m.title)}${m.date}</b><br>${esc(m.sub)}</p>`+body(m);window.print()}
+function mkPdf(){if(!window.jspdf)return null;const m=model(),f=fit(),d=new window.jspdf.jsPDF(f||m.head.length<=6?'p':'l','mm','a4');
+ d.setFontSize(14);d.text('New Horizon College of Engineering - CSE',8,12);d.setFontSize(9.5);d.text("III Sem 'D' Sec | Block NSCB | Room A101 | "+m.title+m.date.replace('·','|'),8,18);d.text(m.sub,8,24,{maxWidth:d.internal.pageSize.width-16});
+ const hd={fillColor:[79,70,229]},fill=fl=>h=>{if(h.section=='body'&&fl[h.row.index])h.cell.styles.fillColor=[255,228,228]};
+ if(f){const c=comp(m),fs=m.rows.length>64?6.5:7.5,o=(rows,fl,ml,mr)=>({startY:30,margin:{left:ml,right:mr},tableWidth:97,head:[HD],body:rows,styles:{fontSize:fs,cellPadding:1.1,overflow:'linebreak'},headStyles:hd,columnStyles:{0:{cellWidth:7},1:{cellWidth:24},2:{cellWidth:38},3:{cellWidth:28}}});
+  d.autoTable(o(c.L,c.fl,8,105));d.autoTable(o(c.R,c.fr,108,5))}
+ else d.autoTable({startY:30,head:[m.head],body:m.rows,styles:{fontSize:8.5,cellPadding:1.8},headStyles:hd});
+ return d}
+const fname=()=>'Class_III-D_'+model().title.replace(/\W+/g,'_')+'.pdf';
+function summary(){const all=$('sc').value=='a',T=all?D.tasks:[cur()];let s=`*III Sem 'D' Sec*\n`;
+ T.forEach(t=>{const p=sorted().filter(x=>V(t,x)!=t.opts[0]);s+=`\n*${t.name}* (${fd(t.date)})\n`+t.opts.map(o=>o+': '+D.students.filter(x=>V(t,x)==o).length).join(' | ')+`\nTotal: ${D.students.length}\n`;
+  if(p.length)s+=`Pending:\n`+p.map(x=>`${x.n} (${x.u.replace('-T','')}) – ${V(t,x)}${C(t,x)?', '+C(t,x):''}`).join('\n')+'\n'});return s}
+$('bP').onclick=doPrint;
+$('bD').onclick=()=>{const d=mkPdf();if(!d){toast('PDF tool offline – using print');doPrint();return}d.save(fname())};
+$('bS').onclick=async()=>{const text=summary(),d=mkPdf();
+ try{if(d){const f=new File([d.output('blob')],fname(),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Class tracker',text});return}}
+  if(navigator.share){await navigator.share({title:'Class tracker',text});return}}catch(e){if(e.name=='AbortError')return}
+ if(d){d.save(fname());toast('PDF downloaded – attach it in WhatsApp/Mail')}
+ try{await navigator.clipboard.writeText(text)}catch(e){}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')};
+// history
+let hid=null;
+function hist(){const t=D.tasks.find(x=>x.id==hid);$('hB').style.display=t?'':'none';
+ if(!t){$('hT').textContent='History – all tasks';
+  $('hC').innerHTML=[...D.tasks].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(t=>{const c=t.opts.map((o,i)=>`<span style="color:${col(t,i)}">${esc(o)}: <b>${D.students.filter(s=>V(t,s)==o).length}</b></span>`).join(' · '),n=Object.keys(D.cm[t.id]||{}).filter(k=>D.students.some(s=>s.id==k)).length;
+   return`<div class="card" data-h="${t.id}" style="cursor:pointer"><b>${esc(t.name)}</b> <small style="color:var(--mut)">${fd(t.date)}${t.id==D.cur?' · current':''}</small><div style="font-size:13px;margin-top:3px">${c}${n?' · 💬 '+n:''}</div></div>`}).join('');return}
+ $('hT').textContent=t.name+' · '+fd(t.date);
+ $('hC').innerHTML=`<div class="db" style="margin:0 0 8px"><button data-ho>Open task</button><button data-hp>⬇ PDF</button></div><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="text-align:left;color:var(--mut)"><th>Sl</th><th>USN</th><th>Name / comment</th><th>Status</th></tr>`+sorted().map((s,i)=>{const x=V(t,s),c=C(t,s);return`<tr style="border-top:1px solid var(--bd)"><td>${i+1}</td><td>${esc(s.u)}</td><td>${esc(s.n)}${c?`<br><small style="color:var(--pri)">💬 ${esc(c)}</small>`:''}</td><td style="color:${col(t,t.opts.indexOf(x))};font-weight:600">${esc(x)}</td></tr>`}).join('')+'</table>'}
+$('hi').onclick=()=>{hid=null;hist();$('dH').showModal()};$('hB').onclick=()=>{hid=null;hist()};$('hCl').onclick=()=>$('dH').close();
+$('hC').onclick=e=>{const c=e.target.closest('[data-h]');if(c){hid=+c.dataset.h;hist();$('hC').scrollTop=0;return}
+ if(e.target.dataset.ho!=null){D.cur=hid;fl='*';$('dH').close();draw()}
+ if(e.target.dataset.hp!=null){D.cur=hid;$('sc').value='c';$('pe').checked=false;draw();const d=mkPdf();if(d)d.save(fname());else toast('PDF tool offline')}};
+draw();
+</script>
+</body>
+</html>
